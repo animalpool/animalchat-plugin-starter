@@ -1,0 +1,36 @@
+{
+  "name": "animalchat-plugin-starter",
+  "version": "1.0.0",
+  "description": "Hello-World-Vorlage für ein Plugin (MCP-Server mit OAuth), das in AnimalChat, ChatGPT und Claude läuft.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/animalpool/animalchat-plugin-starter.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "oauth",
+    "animalchat",
+    "chatgpt",
+    "claude",
+    "plugin"
+  ]
+}
