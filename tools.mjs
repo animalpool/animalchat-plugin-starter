@@ -65,9 +65,9 @@ export function registerTools(server, { accountId }) {
     {
       title: "Fachfrage stellen",
       description:
-        "Beantwortet eine Fachfrage. Schicken Sie den ganzen nötigen Kontext in `question` mit; " +
-        "der Dienst merkt sich zwischen zwei Aufrufen nichts. Kostet 1 Credit. Mit `request_id` " +
-        "wird eine Wiederholung derselben Anfrage nicht erneut berechnet.",
+        "Beantwortet eine Fachfrage. Den ganzen nötigen Kontext mit der Frage schicken; der Dienst " +
+        "merkt sich zwischen zwei Aufrufen nichts. Kostet 1 Credit. Mit einer Anfrage-Kennung " +
+        "(request_id) wird eine Wiederholung derselben Anfrage nicht erneut berechnet.",
       inputSchema: z.object({
         question: z.string().min(1).max(20000).describe("Frage samt Kontext, als Text."),
         language: z.enum(["de", "en", "no"]).default("de").describe("Sprache der Antwort."),

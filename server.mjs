@@ -165,15 +165,27 @@ async function findClient(clientId) {
   return null;
 }
 
-/** Client-Anmeldung am Token-Endpunkt: Geheimnis prüfen, wenn der Client eines hat. */
-function authenticateClient(client, req, body) {
-  if (!client.client_secret) return true;
-  let secret = body.client_secret;
-  const basic = req.headers.authorization;
-  if (!secret && basic?.toLowerCase().startsWith("basic ")) {
-    const [id, pass] = Buffer.from(basic.slice(6), "base64").toString().split(":");
-    if (decodeURIComponent(id) === client.client_id) secret = decodeURIComponent(pass ?? "");
+/**
+ * Zugangsdaten am Token-Endpunkt: entweder im Formular (`client_id`, `client_secret`) oder als
+ * HTTP-Basic-Kopfzeile (client_secret_basic, RFC 6749 Abschnitt 2.3.1). Bei Basic steht die
+ * Client-Kennung nur in der Kopfzeile.
+ */
+function clientCredentials(req, body) {
+  const header = req.headers.authorization ?? "";
+  if (header.toLowerCase().startsWith("basic ")) {
+    const decoded = Buffer.from(header.slice(6), "base64").toString();
+    const colon = decoded.indexOf(":");
+    if (colon > 0) {
+      return { id: decodeURIComponent(decoded.slice(0, colon)), secret: decodeURIComponent(decoded.slice(colon + 1)), basic: true };
+    }
   }
+  return { id: body.client_id, secret: body.client_secret, basic: false };
+}
+
+/** Client-Anmeldung am Token-Endpunkt: Geheimnis prüfen, wenn der Client eines hat. */
+function authenticateClient(client, credentials) {
+  if (!client.client_secret) return !credentials.basic;
+  const secret = credentials.secret;
   if (!secret) return false;
   const a = Buffer.from(String(secret));
   const b = Buffer.from(client.client_secret);
@@ -234,21 +246,36 @@ async function handleAuthorize(req, res, url) {
     resource: RESOURCE,
     expiresAt: now() + 600,
   });
-  // Demo-Anmeldung: Hier bauen Sie Ihre echte Anmeldung ein (Login-Seite, Sitzung, Konto wählen).
+  const clientName = escapeHtml(client.client_name ?? client.client_id);
+  const serviceName = escapeHtml(SERVER_NAME);
   sendHtml(
     res,
     200,
     `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(SERVER_NAME)} verbinden</title>
-<body style="font-family:system-ui,sans-serif;max-width:28rem;margin:4rem auto;padding:0 1rem;line-height:1.5">
-<h1 style="font-size:1.3rem">${escapeHtml(client.client_name ?? client.client_id)} mit ${escapeHtml(SERVER_NAME)} verbinden?</h1>
-<p>${escapeHtml(client.client_name ?? client.client_id)} darf in Ihrem Namen Fragen stellen und Ihr Guthaben abfragen.</p>
+<title>${serviceName} verbinden</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f4f8;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#151a2d}
+  main{width:min(26rem,calc(100% - 2rem));background:#fff;border-radius:16px;padding:2rem;box-shadow:0 10px 40px rgba(21,26,45,.12)}
+  .brand{font-weight:700;font-size:.95rem;color:#5a6178;margin:0 0 1.25rem}
+  h1{font-size:1.35rem;line-height:1.25;margin:0 0 .75rem}
+  ul{padding-left:1.2rem;margin:.5rem 0 1.25rem}
+  label{display:block;font-size:.9rem;color:#5a6178;margin-bottom:1.25rem}
+  input{display:block;width:100%;box-sizing:border-box;margin-top:.3rem;padding:.6rem .75rem;font:inherit;border:1px solid #d5d8e3;border-radius:10px}
+  .actions{display:flex;gap:.75rem}
+  button{flex:1;padding:.75rem;font:inherit;font-weight:600;border-radius:10px;border:1px solid #d5d8e3;background:#fff;cursor:pointer}
+  button[value=allow]{background:#151a2d;color:#fff;border-color:#151a2d}
+</style>
+<main>
+<p class="brand">${serviceName}</p>
+<h1>${clientName} mit ${serviceName} verbinden?</h1>
+<p>${clientName} darf dann in Ihrem Namen:</p>
+<ul><li>Fachfragen an ${serviceName} stellen</li><li>Ihr Guthaben abfragen</li></ul>
 <form method="post" action="/authorize/decision">
 <input type="hidden" name="consent" value="${consentId}">
-<label>Konto (Demo)<br><input name="account" value="demo" style="width:100%;padding:.4rem"></label>
-<p><button name="decision" value="allow" style="padding:.5rem 1rem">Erlauben</button>
-<button name="decision" value="deny" style="padding:.5rem 1rem">Ablehnen</button></p>
-</form></body></html>`
+<!-- Demo-Anmeldung: Hier bauen Sie Ihre echte Anmeldung ein (Login-Seite, Sitzung, Konto wählen). -->
+<label>Konto<input name="account" value="demo"></label>
+<div class="actions"><button name="decision" value="deny">Ablehnen</button><button name="decision" value="allow">Erlauben</button></div>
+</form></main></html>`
   );
 }
 
@@ -281,8 +308,10 @@ function issueTokens({ clientId, scopes, accountId, resource }) {
 
 async function handleToken(req, res) {
   const body = await readBody(req);
-  const client = await findClient(body.client_id);
-  if (!client || !authenticateClient(client, req, body)) return sendJson(res, 401, { error: "invalid_client" });
+  const credentials = clientCredentials(req, body);
+  if (body.client_id && credentials.id !== body.client_id) return sendJson(res, 401, { error: "invalid_client" });
+  const client = await findClient(credentials.id);
+  if (!client || !authenticateClient(client, credentials)) return sendJson(res, 401, { error: "invalid_client" });
   if (body.resource && body.resource !== RESOURCE) return sendJson(res, 400, { error: "invalid_target" });
 
   if (body.grant_type === "authorization_code") {

@@ -25,7 +25,9 @@ await new Promise((r) => docServer.listen(0, "127.0.0.1", r));
 const CLIENT_ID = `http://localhost:${docServer.address().port}/client.json`;
 const REDIRECT_URI = "https://client.example/callback";
 
-const child = spawn(process.execPath, ["server.mjs"], { env: { ...process.env, PORT: String(PORT) }, stdio: ["ignore", "pipe", "inherit"] });
+// Zusätzlich ein fest angelegter Client mit Geheimnis, wie ihn ein Partner bekommt (client_secret_basic).
+const PARTNER = { client_id: "partner", client_secret: "partner-secret", redirect_uris: ["https://client.example/callback"], client_name: "Partner" };
+const child = spawn(process.execPath, ["server.mjs"], { env: { ...process.env, PORT: String(PORT), PRE_REGISTERED_CLIENTS: JSON.stringify([PARTNER]) }, stdio: ["ignore", "pipe", "inherit"] });
 await new Promise((resolve, reject) => {
   child.stdout.on("data", (d) => String(d).includes("läuft") && resolve());
   child.on("exit", (code) => reject(new Error(`Server beendet (${code})`)));
@@ -96,7 +98,20 @@ try {
   const evil = await fetch(authorize, { redirect: "manual" });
   check("Fremde Redirect-Adresse → 400 ohne Weiterleitung", evil.status === 400 && !evil.headers.get("location"));
 
-  // 7) Selbstregistrierung für ältere Clients
+  // 7) Fest angelegter Client mit Geheimnis per HTTP Basic
+  const partnerVerifier = randomBytes(32).toString("base64url");
+  const partnerAuthorize = new URL(`${BASE}/authorize`);
+  Object.entries({ response_type: "code", client_id: "partner", redirect_uri: REDIRECT_URI, code_challenge: createHash("sha256").update(partnerVerifier).digest("base64url"), code_challenge_method: "S256", state: "p1" }).forEach(([k, v]) => partnerAuthorize.searchParams.set(k, v));
+  const partnerConsent = (await (await fetch(partnerAuthorize)).text()).match(/name="consent" value="([^"]+)"/)?.[1];
+  const partnerBack = new URL((await fetch(`${BASE}/authorize/decision`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ consent: partnerConsent, decision: "allow" }) })).headers.get("location"));
+  const basic = (secret) => "Basic " + Buffer.from(`partner:${secret}`).toString("base64");
+  const partnerTokenBody = () => new URLSearchParams({ grant_type: "authorization_code", code: partnerBack.searchParams.get("code"), code_verifier: partnerVerifier, redirect_uri: REDIRECT_URI });
+  const wrongSecret = await fetch(`${BASE}/token`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", authorization: basic("falsch") }, body: partnerTokenBody() });
+  check("Basic mit falschem Geheimnis → 401", wrongSecret.status === 401);
+  const partnerToken = await fetch(`${BASE}/token`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", authorization: basic(PARTNER.client_secret) }, body: partnerTokenBody() });
+  check("Fest angelegter Client mit Geheimnis per Basic bekommt Token", partnerToken.status === 200 && !!(await partnerToken.json()).access_token);
+
+  // 8) Selbstregistrierung für ältere Clients
   const dcr = await fetch(`${BASE}/register`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ client_name: "alt", redirect_uris: [REDIRECT_URI] }) });
   check("Selbstregistrierung (DCR)", dcr.status === 201);
 } catch (err) {
