@@ -43,11 +43,12 @@ function nextRenewal() {
 async function answerQuestion({ question, language }) {
   // Eine in sich fertige Antwort, klar als Demo erkennbar. Kein „später“: Das Modell des Clients
   // gibt sonst weiter, die eigentliche Antwort komme noch.
+  const name = process.env.SERVER_NAME ?? "Hello World Plugin";
   const answer = {
-    de: `Demo-Antwort des Hello World Plugins auf „${question}“: Hier würde Ihr Dienst antworten.`,
-    en: `Demo answer from the Hello World plugin to "${question}": this is where your service would answer.`,
-    no: `Demosvar fra Hello World-pluginen på «${question}»: Her ville tjenesten din svart.`,
-  }[language] ?? `Demo answer from the Hello World plugin to "${question}": this is where your service would answer.`;
+    de: `Demo-Antwort von ${name} auf „${question}“: Hier würde Ihr Dienst antworten.`,
+    en: `Demo answer from ${name} to "${question}": this is where your service would answer.`,
+    no: `Demosvar fra ${name} på «${question}»: Her ville tjenesten din svart.`,
+  }[language] ?? `Demo answer from ${name} to "${question}": this is where your service would answer.`;
   return {
     answer,
     sources: [{ title: "Beispielquelle", url: "https://example.com/quelle", as_of: "2026-12-01" }],
