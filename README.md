@@ -11,6 +11,15 @@ Er bringt zwei Beispielwerkzeuge mit, wie sie ein Wissensdienst mit Guthaben bra
   wiederholte Anfrage nicht doppelt abgebucht.
 - `get_balance`: Guthaben des verbundenen Kontos.
 
+## So sieht es in AnimalChat aus
+
+Diese Vorlage, verbunden mit AnimalChat Business. Die Praxis findet den Dienst im Katalog, meldet sich auf seiner Zustimmungsseite an, sieht die Werkzeuge mit Kostenhinweis und nutzt sie im KI-Assistenten. Demo-Praxis und Dienstname „Fachwissen Demo“ sind erfunden; eigene Integrationen sind in AnimalChat im Pilot.
+
+<table>
+<tr><td width="50%"><img src="docs/bilder/a-01-eintragen-per-adresse.png" alt="Eintragen: Der Dienst steht unter „Fertige Anbieter“, mit Hinweis auf kostenpflichtige Werkzeuge."><br><sub>Eintragen: Der Dienst steht unter „Fertige Anbieter“, mit Hinweis auf kostenpflichtige Werkzeuge.</sub></td><td width="50%"><img src="docs/bilder/a-03-zustimmungsseite.png" alt="Anmelden: die Zustimmungsseite dieser Vorlage, mit der Liste der Rechte."><br><sub>Anmelden: die Zustimmungsseite dieser Vorlage, mit der Liste der Rechte.</sub></td></tr>
+<tr><td width="50%"><img src="docs/bilder/a-04-angemeldet-werkzeuge-mit-kostenhinweis.png" alt="Verbunden: „Fachfrage stellen“ ist als „kostet beim Anbieter“ markiert."><br><sub>Verbunden: „Fachfrage stellen“ ist als „kostet beim Anbieter“ markiert.</sub></td><td width="50%"><img src="docs/bilder/a-06-assistent-fachfrage-mit-kosten.png" alt="Im Assistenten: Guthaben abfragen und eine Fachfrage stellen, mit Kosten und Restguthaben."><br><sub>Im Assistenten: Guthaben abfragen und eine Fachfrage stellen, mit Kosten und Restguthaben.</sub></td></tr>
+</table>
+
 ## In zwei Minuten starten
 
 Sie brauchen Node.js 20 oder neuer.

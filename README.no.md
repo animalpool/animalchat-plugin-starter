@@ -11,6 +11,15 @@ Den har to eksempelverktøy, slik en kunnskapstjeneste med kreditt trenger:
   gjentatt forespørsel ikke belastet to ganger.
 - `get_balance`: kreditten til den tilkoblede kontoen.
 
+## Slik ser det ut i AnimalChat
+
+Denne malen, koblet til AnimalChat Business (tysk grensesnitt). Klinikken finner tjenesten i katalogen, logger inn på samtykkesiden, ser verktøyene med kostnadsmerknad og bruker dem i KI-assistenten. Demoklinikken og tjenestenavnet «Fachwissen Demo» er oppdiktet; egne integrasjoner er i pilot i AnimalChat.
+
+<table>
+<tr><td width="50%"><img src="docs/bilder/a-01-eintragen-per-adresse.png" alt="Legg inn: tjenesten står under «Fertige Anbieter» (ferdige leverandører), med merknad om verktøy som koster."><br><sub>Legg inn: tjenesten står under «Fertige Anbieter» (ferdige leverandører), med merknad om verktøy som koster.</sub></td><td width="50%"><img src="docs/bilder/a-03-zustimmungsseite.png" alt="Logg inn: samtykkesiden til denne malen, med listen over rettigheter."><br><sub>Logg inn: samtykkesiden til denne malen, med listen over rettigheter.</sub></td></tr>
+<tr><td width="50%"><img src="docs/bilder/a-04-angemeldet-werkzeuge-mit-kostenhinweis.png" alt="Tilkoblet: «Fachfrage stellen» (fagspørsmål) er merket som at det koster hos leverandøren."><br><sub>Tilkoblet: «Fachfrage stellen» (fagspørsmål) er merket som at det koster hos leverandøren.</sub></td><td width="50%"><img src="docs/bilder/a-06-assistent-fachfrage-mit-kosten.png" alt="I assistenten: sjekke kreditt og stille et fagspørsmål, med kostnad og gjenværende kreditt."><br><sub>I assistenten: sjekke kreditt og stille et fagspørsmål, med kostnad og gjenværende kreditt.</sub></td></tr>
+</table>
+
 ## I gang på to minutter
 
 Du trenger Node.js 20 eller nyere.

@@ -11,6 +11,15 @@ It comes with two example tools, the kind a knowledge service with credits needs
   request is not charged twice.
 - `get_balance`: the credit balance of the connected account.
 
+## What it looks like in AnimalChat
+
+This template, connected to AnimalChat Business (German interface). The practice finds the service in the catalogue, signs in on its consent page, sees the tools with a cost notice and uses them in the AI assistant. The demo practice and the service name “Fachwissen Demo” are fictional; custom integrations are in a pilot in AnimalChat.
+
+<table>
+<tr><td width="50%"><img src="docs/bilder/a-01-eintragen-per-adresse.png" alt="Add: the service is listed under “Fertige Anbieter” (ready-made providers), with a note on paid tools."><br><sub>Add: the service is listed under “Fertige Anbieter” (ready-made providers), with a note on paid tools.</sub></td><td width="50%"><img src="docs/bilder/a-03-zustimmungsseite.png" alt="Sign in: this template's consent page, listing the permissions."><br><sub>Sign in: this template's consent page, listing the permissions.</sub></td></tr>
+<tr><td width="50%"><img src="docs/bilder/a-04-angemeldet-werkzeuge-mit-kostenhinweis.png" alt="Connected: “Fachfrage stellen” (ask a question) is marked as costing with the provider."><br><sub>Connected: “Fachfrage stellen” (ask a question) is marked as costing with the provider.</sub></td><td width="50%"><img src="docs/bilder/a-06-assistent-fachfrage-mit-kosten.png" alt="In the assistant: checking the balance and asking a question, with cost and remaining credits."><br><sub>In the assistant: checking the balance and asking a question, with cost and remaining credits.</sub></td></tr>
+</table>
+
 ## Up and running in two minutes
 
 You need Node.js 20 or later.
