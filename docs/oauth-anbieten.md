@@ -15,8 +15,10 @@ läuft in zwei Minuten.
 4. Ein kleines JSON-Dokument, das diese drei Adressen nennt.
 5. Ihre Schnittstelle nimmt den Zugang als `Authorization: Bearer …` an.
 
-Mehr ist es nicht. Für alles gibt es fertige Bibliotheken; Sie können auch den Anmeldeteil dieser
-Vorlage übernehmen.
+Mehr ist es nicht. Ihre vorhandene Anmeldeseite bleibt, wie sie ist; neu ist nur die Zustimmung
+danach. Sie bauen das einmal: Es gilt für jede Anwendung, die sich verbinden möchte, nicht nur für
+AnimalChat. Für alles gibt es fertige Bibliotheken; Sie können auch den Anmeldeteil dieser Vorlage
+übernehmen.
 
 ## Was Sie davon haben
 

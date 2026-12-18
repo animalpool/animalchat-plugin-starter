@@ -15,8 +15,9 @@ minutes.
 4. A small JSON document that names these three addresses.
 5. Your API accepts the access as `Authorization: Bearer …`.
 
-That is all. There are ready-made libraries for every part; you can also take the sign-in part of
-this template.
+That is all. Your existing sign-in page stays as it is; only the consent step after it is new. You
+build this once: it works for every application that wants to connect, not just AnimalChat. There
+are ready-made libraries for every part; you can also take the sign-in part of this template.
 
 ## What is in it for you
 

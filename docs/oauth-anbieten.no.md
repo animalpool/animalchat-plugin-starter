@@ -15,7 +15,9 @@ to minutter.
 4. Et lite JSON-dokument som oppgir disse tre adressene.
 5. Grensesnittet deres godtar tilgangen som `Authorization: Bearer …`.
 
-Mer er det ikke. Det finnes ferdige biblioteker for alt; dere kan også overta innloggingsdelen i
+Mer er det ikke. Innloggingssiden dere har i dag, blir som den er; det eneste nye er samtykket
+etterpå. Dere bygger dette én gang: Det gjelder for alle applikasjoner som vil koble seg til, ikke
+bare AnimalChat. Det finnes ferdige biblioteker for alt; dere kan også overta innloggingsdelen i
 denne malen.
 
 ## Hva dere får ut av det
