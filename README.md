@@ -121,6 +121,12 @@ Die Vorlage ist zum Lernen und Ausprobieren gedacht. Für den Echtbetrieb:
 - **Mehrere Instanzen:** Der Speicher muss geteilt sein (z. B. Redis oder Datenbank).
 - **Grenzen:** Anfragen je Minute und Konto begrenzen; HTTPS ist Pflicht.
 
+## OAuth für Ihr eigenes System
+
+Sie möchten, dass Ihre Kunden Ihr System per Login statt per API-Schlüssel mit AnimalChat verbinden?
+[OAuth anbieten](docs/oauth-anbieten.md) beschreibt, was es dafür braucht, anhand des Anmeldeteils
+dieser Vorlage.
+
 ## Lizenz
 
 MIT. Bauen Sie darauf auf, wie Sie möchten.

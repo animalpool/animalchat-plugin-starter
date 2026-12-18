@@ -119,6 +119,12 @@ The starter is meant for learning and trying things out. For production:
 - **Several instances:** storage must be shared (for example Redis or a database).
 - **Limits:** rate-limit requests per minute and account; HTTPS is required.
 
+## OAuth for your own system
+
+Would you like your customers to connect your system to AnimalChat with their login instead of an
+API key? [Offering OAuth](docs/oauth-anbieten.en.md) describes what it takes, based on the sign-in
+part of this template.
+
 ## Licence
 
 MIT. Build on it however you like.

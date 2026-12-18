@@ -120,6 +120,12 @@ Malen er ment for læring og utprøving. For drift:
 - **Flere instanser:** lagringen må deles (for eksempel Redis eller en database).
 - **Grenser:** begrens forespørsler per minutt og konto; HTTPS er påkrevd.
 
+## OAuth for deres eget system
+
+Vil dere at kundene skal koble systemet deres til AnimalChat med innlogging i stedet for API-nøkkel?
+[Tilby OAuth](docs/oauth-anbieten.no.md) beskriver hva som skal til, med innloggingsdelen i denne
+malen som eksempel.
+
 ## Lisens
 
 MIT. Bygg videre på den som du vil.
