@@ -213,6 +213,7 @@ Slik ser dokumentet ut:
   "client_id": "https://api.animalchat.net/oauth/client-metadata.json",
   "client_name": "AnimalChat",
   "client_uri": "https://animalchat.net",
+  "logo_uri": "https://business.animalchat.net/brand/animalchat-mark.png",
   "redirect_uris": ["https://pro.animalchat.net/app"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
@@ -226,7 +227,7 @@ ha en forhåndsregistrert klient, går det også; eksempelet viser begge veier (
 
 ## Hva som hører hjemme på samtykkesiden
 
-- Hvem som spør: navnet fra klientdokumentet («AnimalChat»).
+- Hvem som spør: navn og logo fra klientdokumentet (`client_name`, `logo_uri`).
 - Hvem som samtykker: den innloggede kontoen og, hvis det finnes flere, virksomheten.
 - Hva som deles, med enkle ord: «Lese avtaler», ikke «scope: appointments.read».
 - Hva som ikke deles, hvis det gjør avgjørelsen lettere: «Ingenting blir endret.»

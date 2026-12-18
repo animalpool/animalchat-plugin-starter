@@ -211,6 +211,7 @@ This is what the document looks like:
   "client_id": "https://api.animalchat.net/oauth/client-metadata.json",
   "client_name": "AnimalChat",
   "client_uri": "https://animalchat.net",
+  "logo_uri": "https://business.animalchat.net/brand/animalchat-mark.png",
   "redirect_uris": ["https://pro.animalchat.net/app"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
@@ -224,7 +225,7 @@ prefer a pre-registered client, that works as well; the example shows both ways 
 
 ## What belongs on your consent page
 
-- Who is asking: the name from the client document (“AnimalChat”).
+- Who is asking: name and logo from the client document (`client_name`, `logo_uri`).
 - Who is agreeing: the signed-in account and, if there are several, the company.
 - What is being shared, in plain words: “Read appointments”, not “scope: appointments.read”.
 - What is not being shared, if it makes the decision easier: “Nothing will be changed.”

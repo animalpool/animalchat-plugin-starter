@@ -213,6 +213,7 @@ So sieht das Dokument aus:
   "client_id": "https://api.animalchat.net/oauth/client-metadata.json",
   "client_name": "AnimalChat",
   "client_uri": "https://animalchat.net",
+  "logo_uri": "https://business.animalchat.net/brand/animalchat-mark.png",
   "redirect_uris": ["https://pro.animalchat.net/app"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
@@ -226,7 +227,7 @@ Ist Ihnen ein fest angelegter Client lieber, geht das ebenso; das Beispiel zeigt
 
 ## Was auf Ihre Zustimmungsseite gehört
 
-- Wer anfragt: der Name aus dem Client-Dokument („AnimalChat“).
+- Wer anfragt: Name und Logo aus dem Client-Dokument (`client_name`, `logo_uri`).
 - Wer zustimmt: das angemeldete Konto und, falls es mehrere gibt, das Unternehmen.
 - Was freigegeben wird, in einfachen Worten: „Termine lesen“, nicht „scope: appointments.read“.
 - Was nicht freigegeben wird, wenn es die Entscheidung leichter macht: „Es wird nichts geändert.“
