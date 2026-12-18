@@ -77,8 +77,8 @@ AnimalChat sends your customer's browser to you:
 ```
 GET https://your-system.example/authorize
   ?response_type=code
-  &client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
-  &redirect_uri=https://dev.pro.animalchat.net/app
+  &client_id=https://api.animalchat.net/oauth/client-metadata.json
+  &redirect_uri=https://pro.animalchat.net/app
   &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
   &code_challenge_method=S256
   &scope=read
@@ -105,7 +105,7 @@ In the example: `handleAuthorize`.
 If your customer agreed, create a random code (valid once, five minutes at most) and redirect:
 
 ```
-https://dev.pro.animalchat.net/app
+https://pro.animalchat.net/app
   ?code=Qx7…
   &state=af3…
   &iss=https://your-system.example/
@@ -116,7 +116,7 @@ Return `state` unchanged. `iss` is your `issuer` from step 1.
 If they declined:
 
 ```
-https://dev.pro.animalchat.net/app?error=access_denied&state=af3…&iss=https://your-system.example/
+https://pro.animalchat.net/app?error=access_denied&state=af3…&iss=https://your-system.example/
 ```
 
 In the example: `handleDecision`, `redirectToClient`.
@@ -131,8 +131,8 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
 &code=Qx7…
-&redirect_uri=https://dev.pro.animalchat.net/app
-&client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
+&redirect_uri=https://pro.animalchat.net/app
+&client_id=https://api.animalchat.net/oauth/client-metadata.json
 &code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
 ```
 
@@ -168,7 +168,7 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=refresh_token
 &refresh_token=…
-&client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
+&client_id=https://api.animalchat.net/oauth/client-metadata.json
 ```
 
 You respond as in step 4, with a **new** `refresh_token`. The old one is invalid from then on.
@@ -203,23 +203,23 @@ AnimalChat's `client_id` is an https address. A document with the name and the a
 addresses is published there. Your system loads it and checks `redirect_uri` against it. You do not
 have to register AnimalChat anywhere by hand.
 
-This is what it looks like in our test environment
-(`https://dev.api.animalchat.net/oauth/client-metadata.json`):
+This is what the document looks like:
 
 ```json
 {
-  "client_id": "https://dev.api.animalchat.net/oauth/client-metadata.json",
+  "client_id": "https://api.animalchat.net/oauth/client-metadata.json",
   "client_name": "AnimalChat",
   "client_uri": "https://animalchat.net",
-  "redirect_uris": ["https://dev.pro.animalchat.net/app"],
+  "redirect_uris": ["https://pro.animalchat.net/app"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "none"
 }
 ```
 
-We will give you the addresses for production when the time comes. If you prefer a pre-registered
-client, that works as well; the example shows both ways (`findClient`, `PRE_REGISTERED_CLIENTS`).
+For testing we provide a separate test environment; you will get its addresses from us. If you
+prefer a pre-registered client, that works as well; the example shows both ways (`findClient`,
+`PRE_REGISTERED_CLIENTS`).
 
 ## What belongs on your consent page
 

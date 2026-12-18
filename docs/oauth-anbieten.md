@@ -77,8 +77,8 @@ AnimalChat schickt den Browser Ihres Kunden zu Ihnen:
 ```
 GET https://ihr-system.example/authorize
   ?response_type=code
-  &client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
-  &redirect_uri=https://dev.pro.animalchat.net/app
+  &client_id=https://api.animalchat.net/oauth/client-metadata.json
+  &redirect_uri=https://pro.animalchat.net/app
   &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
   &code_challenge_method=S256
   &scope=read
@@ -106,7 +106,7 @@ Hat Ihr Kunde zugestimmt, erzeugen Sie einen zufälligen Code (einmal gültig, h
 und leiten zurück:
 
 ```
-https://dev.pro.animalchat.net/app
+https://pro.animalchat.net/app
   ?code=Qx7…
   &state=af3…
   &iss=https://ihr-system.example/
@@ -117,7 +117,7 @@ https://dev.pro.animalchat.net/app
 Hat er abgelehnt:
 
 ```
-https://dev.pro.animalchat.net/app?error=access_denied&state=af3…&iss=https://ihr-system.example/
+https://pro.animalchat.net/app?error=access_denied&state=af3…&iss=https://ihr-system.example/
 ```
 
 Im Beispiel: `handleDecision`, `redirectToClient`.
@@ -132,8 +132,8 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
 &code=Qx7…
-&redirect_uri=https://dev.pro.animalchat.net/app
-&client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
+&redirect_uri=https://pro.animalchat.net/app
+&client_id=https://api.animalchat.net/oauth/client-metadata.json
 &code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
 ```
 
@@ -169,7 +169,7 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=refresh_token
 &refresh_token=…
-&client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
+&client_id=https://api.animalchat.net/oauth/client-metadata.json
 ```
 
 Sie antworten wie in Schritt 4, mit einem **neuen** `refresh_token`. Das alte ist danach ungültig.
@@ -204,24 +204,23 @@ Die `client_id` von AnimalChat ist eine https-Adresse. Dort liegt ein Dokument m
 erlaubten Rücksprungadressen. Ihr System lädt es und prüft `redirect_uri` dagegen. Sie müssen
 AnimalChat also nirgends von Hand anlegen.
 
-So sieht es in unserer Testumgebung aus
-(`https://dev.api.animalchat.net/oauth/client-metadata.json`):
+So sieht das Dokument aus:
 
 ```json
 {
-  "client_id": "https://dev.api.animalchat.net/oauth/client-metadata.json",
+  "client_id": "https://api.animalchat.net/oauth/client-metadata.json",
   "client_name": "AnimalChat",
   "client_uri": "https://animalchat.net",
-  "redirect_uris": ["https://dev.pro.animalchat.net/app"],
+  "redirect_uris": ["https://pro.animalchat.net/app"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "none"
 }
 ```
 
-Die Adressen für den Echtbetrieb nennen wir Ihnen, wenn es so weit ist. Ist Ihnen ein fest
-angelegter Client lieber, geht das ebenso; das Beispiel zeigt beide Wege (`findClient`,
-`PRE_REGISTERED_CLIENTS`).
+Für Tests stellen wir Ihnen eine eigene Testumgebung bereit; die Adressen bekommen Sie von uns.
+Ist Ihnen ein fest angelegter Client lieber, geht das ebenso; das Beispiel zeigt beide Wege
+(`findClient`, `PRE_REGISTERED_CLIENTS`).
 
 ## Was auf Ihre Zustimmungsseite gehört
 

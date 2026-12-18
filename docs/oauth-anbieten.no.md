@@ -77,8 +77,8 @@ AnimalChat sender nettleseren til kunden deres til dere:
 ```
 GET https://systemet-deres.example/authorize
   ?response_type=code
-  &client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
-  &redirect_uri=https://dev.pro.animalchat.net/app
+  &client_id=https://api.animalchat.net/oauth/client-metadata.json
+  &redirect_uri=https://pro.animalchat.net/app
   &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
   &code_challenge_method=S256
   &scope=read
@@ -106,7 +106,7 @@ Har kunden samtykket, lager dere en tilfeldig kode (gyldig én gang, høyst fem 
 videresender tilbake:
 
 ```
-https://dev.pro.animalchat.net/app
+https://pro.animalchat.net/app
   ?code=Qx7…
   &state=af3…
   &iss=https://systemet-deres.example/
@@ -117,7 +117,7 @@ https://dev.pro.animalchat.net/app
 Har kunden avslått:
 
 ```
-https://dev.pro.animalchat.net/app?error=access_denied&state=af3…&iss=https://systemet-deres.example/
+https://pro.animalchat.net/app?error=access_denied&state=af3…&iss=https://systemet-deres.example/
 ```
 
 I eksempelet: `handleDecision`, `redirectToClient`.
@@ -132,8 +132,8 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
 &code=Qx7…
-&redirect_uri=https://dev.pro.animalchat.net/app
-&client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
+&redirect_uri=https://pro.animalchat.net/app
+&client_id=https://api.animalchat.net/oauth/client-metadata.json
 &code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
 ```
 
@@ -169,7 +169,7 @@ Content-Type: application/x-www-form-urlencoded
 
 grant_type=refresh_token
 &refresh_token=…
-&client_id=https://dev.api.animalchat.net/oauth/client-metadata.json
+&client_id=https://api.animalchat.net/oauth/client-metadata.json
 ```
 
 Dere svarer som i steg 4, med et **nytt** `refresh_token`. Det gamle er ugyldig etterpå.
@@ -204,23 +204,23 @@ systemet deres. I eksempelet: `handleRevoke`.
 returadresser. Systemet deres laster det og kontrollerer `redirect_uri` mot det. Dere trenger altså
 ikke å registrere AnimalChat for hånd noe sted.
 
-Slik ser det ut i testmiljøet vårt
-(`https://dev.api.animalchat.net/oauth/client-metadata.json`):
+Slik ser dokumentet ut:
 
 ```json
 {
-  "client_id": "https://dev.api.animalchat.net/oauth/client-metadata.json",
+  "client_id": "https://api.animalchat.net/oauth/client-metadata.json",
   "client_name": "AnimalChat",
   "client_uri": "https://animalchat.net",
-  "redirect_uris": ["https://dev.pro.animalchat.net/app"],
+  "redirect_uris": ["https://pro.animalchat.net/app"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "none"
 }
 ```
 
-Adressene for drift oppgir vi når den tid kommer. Vil dere heller ha en forhåndsregistrert klient,
-går det også; eksempelet viser begge veier (`findClient`, `PRE_REGISTERED_CLIENTS`).
+For testing stiller vi et eget testmiljø til rådighet; adressene får dere av oss. Vil dere heller
+ha en forhåndsregistrert klient, går det også; eksempelet viser begge veier (`findClient`,
+`PRE_REGISTERED_CLIENTS`).
 
 ## Hva som hører hjemme på samtykkesiden
 
